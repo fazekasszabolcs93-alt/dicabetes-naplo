@@ -41,8 +41,9 @@
         <span class="brand-mark" aria-hidden="true">D</span><span>Diabétesz napló</span>
       </a>
       <div class="sidebar-label">NAPLÓ</div>
-      <button class="nav-item active" data-view="calendar"><span class="nav-icon">▦</span>Naptár</button>
-      <button class="nav-item" data-view="day"><span class="nav-icon">◷</span>Mai nap</button>
+      <button class="nav-item active" data-view="calendar"><span class="nav-icon">▦</span><span data-i18n="nav.calendar">Naptár</span></button>
+      <button class="nav-item" data-view="day"><span class="nav-icon">◷</span><span data-i18n="nav.day">Mai nap</span></button>
+      <button class="nav-item" data-view="summary"><span class="nav-icon">▤</span><span data-i18n="nav.summary">Összegzés</span></button>
       <div class="sidebar-bottom">
         <div class="privacy-note"><span class="lock-icon">⌑</span><div><strong>A te adataid</strong><br><span>A saját fiókodhoz mentve</span></div></div>
         <button class="profile-link" id="profileButton"><span class="avatar" id="avatarInitial">–</span><span class="profile-link-text"><strong id="sideName">Profil beállítása</strong><small>Egészségügyi adatok</small></span><span class="chevron">›</span></button>
@@ -53,40 +54,50 @@
       <header class="topbar">
         <div class="mobile-brand"><span class="brand-mark">D</span><span>Diabétesz napló</span></div>
         <div class="topbar-date" id="todayLabel"></div>
+        <label class="language-picker"><span class="sr-only" data-i18n="language.label">Nyelv</span><select id="languageSelect" aria-label="Nyelv"><option value="hu">Magyar</option><option value="sk">Slovenčina</option><option value="en">English</option></select></label>
         <div class="auth-status"><span id="authEmail"></span><button class="text-button" id="signOutButton">Kilépés</button></div>
-        <button class="icon-button mobile-profile" id="mobileProfileButton" aria-label="Profil beállítása">☺</button>
+        <button class="icon-button mobile-profile" id="mobileProfileButton" aria-label="Profil beállítása" data-i18n-aria="profile.open">☺</button>
       </header>
 
       <section class="page-heading">
-        <div><p class="eyebrow">A TE EGÉSZSÉGNAPLÓD</p><h1 id="headingTitle">Naptár</h1><p class="subtitle">Kövesd a méréseidet, a saját ritmusodban.</p></div>
-        <div class="heading-actions"><button class="secondary-button report-button" id="reportButton">⇩ PDF-jelentés</button><button class="primary-button" id="addEntryButton"><span>＋</span> Új bejegyzés</button></div>
+        <div><p class="eyebrow" data-i18n="app.eyebrow">A TE EGÉSZSÉGNAPLÓD</p><h1 id="headingTitle">Naptár</h1><p class="subtitle" data-i18n="app.subtitle">Kövesd a méréseidet, a saját ritmusodban.</p></div>
+        <div class="heading-actions"><button class="secondary-button report-button" id="reportButton" data-i18n="report.button">⇩ PDF-jelentés</button><button class="primary-button" id="addEntryButton"><span>＋</span> <span data-i18n="entry.add">Új bejegyzés</span></button></div>
       </section>
 
-      <div class="content-grid">
-        <section class="calendar-card" aria-label="Naptár">
+      <div class="content-grid" id="mainViews">
+        <section class="calendar-card" aria-label="Naptár" data-i18n-aria="nav.calendar">
           <div class="calendar-toolbar">
-            <div class="month-controls"><button class="icon-button" id="prevMonth" aria-label="Előző hónap">‹</button><h2 id="monthTitle"></h2><button class="icon-button" id="nextMonth" aria-label="Következő hónap">›</button></div>
-            <button class="today-button" id="todayButton">Ma</button>
+            <div class="month-controls"><button class="icon-button" id="prevMonth" aria-label="Előző hónap" data-i18n-aria="calendar.previous">‹</button><h2 id="monthTitle"></h2><button class="icon-button" id="nextMonth" aria-label="Következő hónap" data-i18n-aria="calendar.next">›</button></div>
+            <button class="today-button" id="todayButton" data-i18n="calendar.today">Ma</button>
           </div>
-          <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="Havi naptár"></div>
-          <div class="calendar-legend"><span><i class="legend-dot glucose-dot"></i>Vércukormérés</span><span><i class="legend-dot insulin-dot"></i>Inzulin</span></div>
+          <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="Havi naptár" data-i18n-aria="calendar.month"></div>
+          <div class="calendar-legend"><span><i class="legend-dot glucose-dot"></i><span data-i18n="entry.glucose">Vércukormérés</span></span><span><i class="legend-dot insulin-dot"></i><span data-i18n="entry.insulin">Inzulin</span></span></div>
         </section>
 
         <aside class="day-panel" aria-live="polite">
-          <div class="day-panel-header"><div><p class="eyebrow" id="selectedEyebrow">KIVÁLASZTOTT NAP</p><h2 id="selectedDateTitle"></h2></div><button class="icon-button" id="dayAddButton" aria-label="Bejegyzés hozzáadása">＋</button></div>
+          <div class="day-panel-header"><div><p class="eyebrow" id="selectedEyebrow">KIVÁLASZTOTT NAP</p><h2 id="selectedDateTitle"></h2></div><button class="icon-button" id="dayAddButton" aria-label="Bejegyzés hozzáadása" data-i18n-aria="entry.add">＋</button></div>
           <div class="day-summary" id="daySummary"></div>
           <div class="entry-list" id="entryList"></div>
-          <button class="text-button" id="dayAddText">＋ Bejegyzés hozzáadása</button>
+          <button class="text-button" id="dayAddText">＋ <span data-i18n="entry.add">Bejegyzés hozzáadása</span></button>
         </aside>
       </div>
-      <footer class="app-footer">A naplózóeszköz nem helyettesíti az orvosi tanácsot.</footer>
+      <section id="summaryView" class="summary-view" hidden aria-labelledby="summaryHeading">
+        <div class="summary-intro"><h2 id="summaryHeading" data-i18n="summary.heading">Vércukor-összegzés</h2><p data-i18n="summary.description">A rögzített mérések számtani átlaga. A különböző mértékegységeket külön mutatjuk.</p></div>
+        <div class="summary-cards">
+          <article class="summary-card"><p class="eyebrow" data-i18n="summary.week">UTOLSÓ LEZÁRT HÉT</p><h3 id="weeklyRange"></h3><div class="summary-average" id="weeklyAverage"></div><p class="summary-count" id="weeklyCount"></p></article>
+          <article class="summary-card"><p class="eyebrow" data-i18n="summary.seven">ELMÚLT 7 NAP</p><h3 id="sevenDayRange"></h3><div class="summary-average" id="sevenDayAverage"></div><p class="summary-count" id="sevenDayCount"></p></article>
+          <article class="summary-card"><p class="eyebrow" data-i18n="summary.month">UTOLSÓ LEZÁRT HÓNAP</p><h3 id="monthlyRange"></h3><div class="summary-average" id="monthlyAverage"></div><p class="summary-count" id="monthlyCount"></p></article>
+        </div>
+      </section>
+      <footer class="app-footer" data-i18n="app.disclaimer">A naplózóeszköz nem helyettesíti az orvosi tanácsot.</footer>
     </main>
   </div>
 
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobil navigáció" hidden>
-    <button class="mobile-nav-item active" data-view="calendar"><span>▦</span>Naptár</button>
-    <button class="mobile-add" id="mobileAddButton" aria-label="Új bejegyzés hozzáadása">＋</button>
-    <button class="mobile-nav-item" data-view="day"><span>◷</span>Napom</button>
+    <button class="mobile-nav-item active" data-view="calendar"><span>▦</span><span data-i18n="nav.calendar">Naptár</span></button>
+    <button class="mobile-add" id="mobileAddButton" aria-label="Új bejegyzés hozzáadása" data-i18n-aria="entry.add">＋</button>
+    <button class="mobile-nav-item" data-view="day"><span>◷</span><span data-i18n="nav.dayShort">Napom</span></button>
+    <button class="mobile-nav-item" data-view="summary"><span>▤</span><span data-i18n="nav.summary">Összegzés</span></button>
   </nav>
 
   <dialog id="entryDialog" class="dialog">
