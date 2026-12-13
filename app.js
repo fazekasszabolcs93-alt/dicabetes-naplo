@@ -18,6 +18,123 @@ const selectedDateTitle = $('#selectedDateTitle');
 const entryList = $('#entryList');
 const daySummary = $('#daySummary');
 
+const languageNames = { hu: 'hu-HU', sk: 'sk-SK', en: 'en-GB' };
+const translations = {
+  hu: {},
+  sk: {
+    'Diabétesz napló': 'Diabetický denník', 'PRIVÁT EGÉSZSÉGNAPLÓ': 'SÚKROMNÝ ZDRAVOTNÝ DENNÍK',
+    'Jelentkezz be': 'Prihláste sa', 'Fiók létrehozása': 'Vytvoriť účet',
+    'A naplód megtekintéséhez lépj be a saját fiókodba. Az adatok fiókonként külön vannak elmentve.': 'Ak chcete zobraziť denník, prihláste sa do svojho účtu. Údaje sú uložené oddelene pre každý účet.',
+    'E-mail cím': 'E-mailová adresa', 'Jelszó': 'Heslo', 'Legalább 8 karakter': 'Aspoň 8 znakov',
+    'Belépés': 'Prihlásiť sa', 'Regisztráció': 'Registrácia', 'Nincs még fiókod? Regisztráció': 'Ešte nemáte účet? Registrácia',
+    'Van már fiókod? Belépés': 'Už máte účet? Prihlásiť sa',
+    'Egészségügyi adatokat csak saját fiókodba írj. A napló nem helyettesíti az orvosi tanácsot.': 'Zdravotné údaje zadávajte iba do svojho účtu. Denník nenahrádza radu lekára.',
+    'Fő navigáció': 'Hlavná navigácia', 'Naponta főoldal': 'Domov', 'NAPLÓ': 'DENNÍK', 'Naptár': 'Kalendár', 'Mai nap': 'Dnes', 'Napom': 'Dnes', 'Összegzés': 'Súhrn',
+    'A te adataid': 'Vaše údaje', 'A saját fiókodhoz mentve': 'Uložené vo vašom účte', 'Profil beállítása': 'Nastavenie profilu', 'Egészségügyi adatok': 'Zdravotné údaje',
+    'Nyelv': 'Jazyk', 'Kilépés': 'Odhlásiť sa', 'A TE EGÉSZSÉGNAPLÓD': 'VÁŠ ZDRAVOTNÝ DENNÍK',
+    'Kövesd a méréseidet, a saját ritmusodban.': 'Sledujte svoje merania vlastným tempom.', 'PDF-jelentés': 'PDF správa', 'Új bejegyzés': 'Nový záznam',
+    'Előző hónap': 'Predchádzajúci mesiac', 'Következő hónap': 'Nasledujúci mesiac', 'Ma': 'Dnes', 'Havi naptár': 'Mesačný kalendár',
+    'Vércukormérés': 'Meranie glukózy', 'Inzulin': 'Inzulín', 'KIVÁLASZTOTT NAP': 'VYBRANÝ DEŇ', 'MAI NAP': 'DNES',
+    'Bejegyzés hozzáadása': 'Pridať záznam', 'Mobil navigáció': 'Mobilná navigácia', 'NAPLÓBEJEGYZÉS': 'ZÁZNAM DO DENNÍKA',
+    'Dátum és idő': 'Dátum a čas', 'Időpont gyorsválasztás': 'Rýchly výber času', 'Aktuális idő': 'Aktuálny čas',
+    'Reggeli · 06:00': 'Raňajky · 06:00', 'Ebéd · 12:00': 'Obed · 12:00', 'Vacsora · 18:00': 'Večera · 18:00', 'Éjjeli · 21:00': 'Nočný · 21:00',
+    'Vércukor': 'Glukóza v krvi', 'Érték': 'Hodnota', 'Mértékegység': 'Jednotka', 'Napszak': 'Časť dňa', 'Nappali': 'Denný',
+    'Mennyiség (egység)': 'Množstvo (jednotky)', 'Megjegyzés': 'Poznámka', '(nem kötelező)': '(nepovinné)', 'Étkezés, közérzet…': 'Jedlo, ako sa cítite…',
+    'Mégse': 'Zrušiť', 'Mentés': 'Uložiť', 'ÖSSZESÍTŐ': 'SÚHRN', 'Válaszd ki az időszakot. A jelentés minden napot, a méréseket, a napi átlagot és a heti átlagot tartalmazza.': 'Vyberte obdobie. Správa obsahuje každý deň, merania, denný a týždenný priemer.',
+    'Kezdő dátum': 'Začiatočný dátum', 'Záró dátum': 'Koncový dátum', 'Jelentés készítése': 'Vytvoriť správu',
+    'A naplózóeszköz nem helyettesíti az orvosi tanácsot.': 'Denník nenahrádza lekársku radu.', 'Vércukor-összegzés': 'Súhrn glukózy v krvi',
+    'A rögzített mérések számtani átlaga. A különböző mértékegységeket külön mutatjuk.': 'Aritmetický priemer zaznamenaných meraní. Rôzne jednotky zobrazujeme samostatne.',
+    'UTOLSÓ LEZÁRT HÉT': 'POSLEDNÝ UKONČENÝ TÝŽDEŇ', 'ELMÚLT 7 NAP': 'POSLEDNÝCH 7 DNÍ', 'UTOLSÓ LEZÁRT HÓNAP': 'POSLEDNÝ UKONČENÝ MESIAC',
+    'Személyes beállítások': 'Osobné nastavenia', 'Egészségügyi profil': 'Zdravotný profil', 'Az adatok segítenek személyessé tenni a naplódat, és a saját fiókodba kerülnek.': 'Údaje prispôsobia denník a ukladajú sa do vášho účtu.',
+    'Neved': 'Meno', 'Hogy szólíthatunk?': 'Ako vás môžeme oslovovať?', 'Életkor': 'Vek', 'Testmagasság': 'Výška', 'Testsúly': 'Hmotnosť', 'Diabétesz típusa': 'Typ cukrovky',
+    'Válassz…': 'Vyberte…', '1-es típus': '1. typu', '2-es típus': '2. typu', 'Terhességi diabétesz': 'Tehotenská cukrovka', 'Egyéb': 'Iné', 'Nem szeretném megadni': 'Nechcem uviesť',
+    'Inzulinok és napi alkalmak': 'Inzulín a denné dávky', 'Nappali inzulin': 'Denný inzulín', 'Éjjeli inzulin': 'Nočný inzulín', 'Inzulin neve': 'Názov inzulínu', 'Alkalom / nap': 'Dávok / deň',
+    'A profil egészségügyi adatait a bejelentkezett fiókod védi. Ne használd sürgősségi vagy kezelési döntésekhez.': 'Zdravotné údaje profilu chráni prihlásený účet. Nepoužívajte ich pri naliehavých ani liečebných rozhodnutiach.',
+    'Profil mentése': 'Uložiť profil', 'Még nincs bejegyzés': 'Zatiaľ bez záznamov', 'A napi méréseidet és inzulinodat': 'Vaše denné merania a inzulín', 'itt találod majd.': 'nájdete tu.',
+    'mérés': 'meraní', 'bejegyzés': 'záznamov', 'Törlöd ezt a bejegyzést?': 'Chcete odstrániť tento záznam?', 'Bejegyzés törlése': 'Odstrániť záznam', 'Éjjeli': 'Nočný', 'Hét:': 'Týždeň:', 'Heti átlag:': 'Týždenný priemer:', 'Nap': 'Deň', 'Mért vércukor': 'Nameraná glukóza', 'Napi átlag': 'Denný priemer',
+    'Adj meg legalább egy adatot vagy megjegyzést.': 'Zadajte aspoň jeden údaj alebo poznámku.', 'Nem sikerült menteni:': 'Nepodarilo sa uložiť:', 'Nem sikerült kilépni:': 'Nepodarilo sa odhlásiť:',
+    'Ellenőrizd a kezdő és záró dátumot.': 'Skontrolujte začiatočný a koncový dátum.', 'A böngésző letiltotta a jelentés ablakát. Engedélyezd az előugró ablakokat, majd próbáld újra.': 'Prehliadač zablokoval okno správy. Povoľte kontextové okná a skúste znova.',
+    'Nincs adat': 'Bez údajov', 'mérésből': 'meraní', 'Nincs mérés': 'Bez merania', 'Betöltöm a saját naplódat…': 'Načítavam váš denník…',
+    'Nem sikerült betölteni a naplót. Ellenőrizd a Supabase Data API és az adatbázis-hozzáférés beállításait.': 'Denník sa nepodarilo načítať. Skontrolujte Data API a prístup k databáze v Supabase.', 'Ismeretlen hiba': 'Neznáma chyba',
+    'Elindítottuk a regisztrációt. Nyisd meg a megerősítő levelet, és kattints a benne lévő hivatkozásra.': 'Registrácia sa začala. Otvorte potvrdzovací e-mail a kliknite na odkaz.', 'Nem sikerült csatlakozni. Próbáld újra.': 'Pripojenie sa nepodarilo. Skúste znova.', 'Nem sikerült ellenőrizni a bejelentkezést:': 'Prihlásenie sa nepodarilo overiť:', 'Regisztráció…': 'Registrácia…', 'Belépés…': 'Prihlasovanie…',
+    'Profil beállítása': 'Nastavenie profilu', 'Év': 'rok', 'cm': 'cm', 'kg': 'kg'
+  },
+  en: {
+    'Diabétesz napló': 'Diabetes Journal', 'PRIVÁT EGÉSZSÉGNAPLÓ': 'PRIVATE HEALTH JOURNAL',
+    'Jelentkezz be': 'Sign in', 'Fiók létrehozása': 'Create account',
+    'A naplód megtekintéséhez lépj be a saját fiókodba. Az adatok fiókonként külön vannak elmentve.': 'Sign in to view your journal. Data is stored separately for each account.',
+    'E-mail cím': 'Email address', 'Jelszó': 'Password', 'Legalább 8 karakter': 'At least 8 characters',
+    'Belépés': 'Sign in', 'Regisztráció': 'Sign up', 'Nincs még fiókod? Regisztráció': 'No account yet? Sign up',
+    'Van már fiókod? Belépés': 'Already have an account? Sign in',
+    'Egészségügyi adatokat csak saját fiókodba írj. A napló nem helyettesíti az orvosi tanácsot.': 'Enter health information only in your own account. This journal does not replace medical advice.',
+    'Fő navigáció': 'Main navigation', 'Naponta főoldal': 'Home', 'NAPLÓ': 'JOURNAL', 'Naptár': 'Calendar', 'Mai nap': 'Today', 'Napom': 'Today', 'Összegzés': 'Summary',
+    'A te adataid': 'Your data', 'A saját fiókodhoz mentve': 'Saved to your account', 'Profil beállítása': 'Profile settings', 'Egészségügyi adatok': 'Health information',
+    'Nyelv': 'Language', 'Kilépés': 'Sign out', 'A TE EGÉSZSÉGNAPLÓD': 'YOUR HEALTH JOURNAL',
+    'Kövesd a méréseidet, a saját ritmusodban.': 'Track your readings at your own pace.', 'PDF-jelentés': 'PDF report', 'Új bejegyzés': 'New entry',
+    'Előző hónap': 'Previous month', 'Következő hónap': 'Next month', 'Ma': 'Today', 'Havi naptár': 'Monthly calendar',
+    'Vércukormérés': 'Glucose reading', 'Inzulin': 'Insulin', 'KIVÁLASZTOTT NAP': 'SELECTED DAY', 'MAI NAP': 'TODAY',
+    'Bejegyzés hozzáadása': 'Add entry', 'Mobil navigáció': 'Mobile navigation', 'NAPLÓBEJEGYZÉS': 'JOURNAL ENTRY',
+    'Dátum és idő': 'Date and time', 'Időpont gyorsválasztás': 'Quick time selection', 'Aktuális idő': 'Current time',
+    'Reggeli · 06:00': 'Breakfast · 06:00', 'Ebéd · 12:00': 'Lunch · 12:00', 'Vacsora · 18:00': 'Dinner · 18:00', 'Éjjeli · 21:00': 'Night · 21:00',
+    'Vércukor': 'Blood glucose', 'Érték': 'Value', 'Mértékegység': 'Unit', 'Napszak': 'Time of day', 'Nappali': 'Daytime',
+    'Mennyiség (egység)': 'Amount (units)', 'Megjegyzés': 'Note', '(nem kötelező)': '(optional)', 'Étkezés, közérzet…': 'Meal, how you feel…',
+    'Mégse': 'Cancel', 'Mentés': 'Save', 'ÖSSZESÍTŐ': 'SUMMARY', 'Válaszd ki az időszakot. A jelentés minden napot, a méréseket, a napi átlagot és a heti átlagot tartalmazza.': 'Choose a period. The report includes every day, readings, and daily and weekly averages.',
+    'Kezdő dátum': 'Start date', 'Záró dátum': 'End date', 'Jelentés készítése': 'Create report',
+    'A naplózóeszköz nem helyettesíti az orvosi tanácsot.': 'This journal does not replace medical advice.', 'Vércukor-összegzés': 'Blood glucose summary',
+    'A rögzített mérések számtani átlaga. A különböző mértékegységeket külön mutatjuk.': 'Arithmetic average of saved readings. Different units are shown separately.',
+    'UTOLSÓ LEZÁRT HÉT': 'LAST COMPLETED WEEK', 'ELMÚLT 7 NAP': 'LAST 7 DAYS', 'UTOLSÓ LEZÁRT HÓNAP': 'LAST COMPLETED MONTH',
+    'Személyes beállítások': 'PERSONAL SETTINGS', 'Egészségügyi profil': 'Health profile', 'Az adatok segítenek személyessé tenni a naplódat, és a saját fiókodba kerülnek.': 'These details personalize your journal and are saved to your account.',
+    'Neved': 'Name', 'Hogy szólíthatunk?': 'What should we call you?', 'Életkor': 'Age', 'Testmagasság': 'Height', 'Testsúly': 'Weight', 'Diabétesz típusa': 'Diabetes type',
+    'Válassz…': 'Choose…', '1-es típus': 'Type 1', '2-es típus': 'Type 2', 'Terhességi diabétesz': 'Gestational diabetes', 'Egyéb': 'Other', 'Nem szeretném megadni': 'Prefer not to say',
+    'Inzulinok és napi alkalmak': 'Insulin and daily doses', 'Nappali inzulin': 'Daytime insulin', 'Éjjeli inzulin': 'Night insulin', 'Inzulin neve': 'Insulin name', 'Alkalom / nap': 'Doses / day',
+    'A profil egészségügyi adatait a bejelentkezett fiókod védi. Ne használd sürgősségi vagy kezelési döntésekhez.': 'Your signed-in account protects your profile data. Do not use this for emergency or treatment decisions.',
+    'Profil mentése': 'Save profile', 'Még nincs bejegyzés': 'No entries yet', 'A napi méréseidet és inzulinodat': 'Your daily readings and insulin', 'itt találod majd.': 'will appear here.',
+    'mérés': 'readings', 'bejegyzés': 'entries', 'Törlöd ezt a bejegyzést?': 'Delete this entry?', 'Bejegyzés törlése': 'Delete entry', 'Éjjeli': 'Nighttime', 'Hét:': 'Week:', 'Heti átlag:': 'Weekly average:', 'Nap': 'Day', 'Mért vércukor': 'Blood glucose', 'Napi átlag': 'Daily average',
+    'Adj meg legalább egy adatot vagy megjegyzést.': 'Enter at least one value or a note.', 'Nem sikerült menteni:': 'Could not save:', 'Nem sikerült kilépni:': 'Could not sign out:',
+    'Ellenőrizd a kezdő és záró dátumot.': 'Check the start and end dates.', 'A böngésző letiltotta a jelentés ablakát. Engedélyezd az előugró ablakokat, majd próbáld újra.': 'The browser blocked the report window. Allow pop-ups and try again.',
+    'Nincs adat': 'No data', 'mérésből': 'readings', 'Nincs mérés': 'No readings', 'Év': 'years', 'cm': 'cm', 'kg': 'kg',
+    'Betöltöm a saját naplódat…': 'Loading your journal…', 'Nem sikerült betölteni a naplót. Ellenőrizd a Supabase Data API és az adatbázis-hozzáférés beállításait.': 'Could not load the journal. Check the Supabase Data API and database access settings.', 'Ismeretlen hiba': 'Unknown error',
+    'Elindítottuk a regisztrációt. Nyisd meg a megerősítő levelet, és kattints a benne lévő hivatkozásra.': 'Registration started. Open the confirmation email and follow its link.', 'Nem sikerült csatlakozni. Próbáld újra.': 'Could not connect. Please try again.', 'Nem sikerült ellenőrizni a bejelentkezést:': 'Could not verify sign-in:', 'Regisztráció…': 'Signing up…', 'Belépés…': 'Signing in…'
+  }
+};
+let language = localStorage.getItem('diabetes-journal-language') || 'hu';
+let activeView = 'calendar';
+const originalTextNodes = new WeakMap();
+const originalAttributes = new WeakMap();
+
+function t(text) { return translations[language]?.[text] || text; }
+function locale() { return languageNames[language] || languageNames.hu; }
+function translateStaticText() {
+  document.documentElement.lang = language;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
+    const original = originalTextNodes.get(node);
+    const trimmed = original.trim();
+    if (trimmed) node.nodeValue = original.replace(trimmed, translations[language]?.[trimmed] || trimmed);
+  }
+  $$('[placeholder], [aria-label]').forEach((element) => {
+    if (!originalAttributes.has(element)) originalAttributes.set(element, {});
+    const originals = originalAttributes.get(element);
+    for (const attribute of ['placeholder', 'aria-label']) {
+      if (!element.hasAttribute(attribute)) continue;
+      if (!(attribute in originals)) originals[attribute] = element.getAttribute(attribute);
+      element.setAttribute(attribute, translations[language]?.[originals[attribute]] || originals[attribute]);
+    }
+  });
+}
+function applyLanguage(nextLanguage) {
+  language = translations[nextLanguage] ? nextLanguage : 'hu';
+  localStorage.setItem('diabetes-journal-language', language);
+  $('#languageSelect').value = language;
+  translateStaticText();
+  document.title = t('Diabétesz napló');
+  $('#headingTitle').textContent = t(activeView === 'summary' ? 'Összegzés' : activeView === 'day' ? 'Mai nap' : 'Naptár');
+  $('#sideName').textContent = profile.name || t('Profil beállítása');
+  render();
+}
+
 let entries = [];
 let profile = {};
 let currentUser = null;
@@ -40,11 +157,11 @@ function fromKey(key) {
 function sameDate(a, b) { return dateKey(a) === dateKey(b); }
 
 function formatLong(date) {
-  return new Intl.DateTimeFormat('hu-HU', { weekday: 'long', month: 'long', day: 'numeric' }).format(date);
+  return new Intl.DateTimeFormat(locale(), { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(date);
 }
 
 function formatMonth(date) {
-  return new Intl.DateTimeFormat('hu-HU', { month: 'long', year: 'numeric' }).format(date);
+  return new Intl.DateTimeFormat(locale(), { month: 'long', year: 'numeric' }).format(date);
 }
 
 function escapeHtml(value) {
@@ -72,9 +189,9 @@ function showAuthMessage(message = '', isError = false) {
 
 function setSignupMode(enabled) {
   signupMode = enabled;
-  $('#authTitle').textContent = enabled ? 'Fiók létrehozása' : 'Jelentkezz be';
-  $('#authSubmit').textContent = enabled ? 'Regisztráció' : 'Belépés';
-  $('#authModeToggle').textContent = enabled ? 'Van már fiókod? Belépés' : 'Nincs még fiókod? Regisztráció';
+  $('#authTitle').textContent = t(enabled ? 'Fiók létrehozása' : 'Jelentkezz be');
+  $('#authSubmit').textContent = t(enabled ? 'Regisztráció' : 'Belépés');
+  $('#authModeToggle').textContent = t(enabled ? 'Van már fiókod? Belépés' : 'Nincs még fiókod? Regisztráció');
   authForm.elements.password.autocomplete = enabled ? 'new-password' : 'current-password';
   showAuthMessage('');
 }
@@ -146,28 +263,36 @@ async function handleAuthSession(session) {
   }
   if (activeUserId === session.user.id && !appShell.hidden) return;
   authGate.hidden = false;
-  showAuthMessage('Betöltöm a saját naplódat…');
+  showAuthMessage(t('Betöltöm a saját naplódat…'));
   try {
     await loadAccount(session.user);
     showAuthMessage('');
   } catch (error) {
     activeUserId = null;
-    showAuthMessage(`Nem sikerült betölteni a naplót. Ellenőrizd a Supabase Data API és az adatbázis-hozzáférés beállításait. (${error.message || 'Ismeretlen hiba'})`, true);
+    showAuthMessage(`${t('Nem sikerült betölteni a naplót. Ellenőrizd a Supabase Data API és az adatbázis-hozzáférés beállításait.')} (${error.message || t('Ismeretlen hiba')})`, true);
   }
 }
 
 function render() {
   renderCalendar();
   renderDay();
-  $('#todayLabel').textContent = new Intl.DateTimeFormat('hu-HU', { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
-  $('#sideName').textContent = profile.name || 'Profil beállítása';
+  renderSummary();
+  $('#todayLabel').textContent = new Intl.DateTimeFormat(locale(), { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
+  $('#sideName').textContent = profile.name || t('Profil beállítása');
   $('#avatarInitial').textContent = profile.name ? profile.name.trim()[0].toUpperCase() : '–';
+  $('#mainViews').hidden = activeView === 'summary';
+  $('#summaryView').hidden = activeView !== 'summary';
+  $('#headingTitle').textContent = t(activeView === 'summary' ? 'Összegzés' : activeView === 'day' ? 'Mai nap' : 'Naptár');
 }
 
 function renderCalendar() {
   monthTitle.textContent = formatMonth(viewMonth);
   calendarGrid.innerHTML = '';
-  ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'].forEach((dayName) => {
+  const weekdays = Array.from({ length: 7 }, (_, index) => {
+    const day = new Date(2024, 0, 1 + index);
+    return new Intl.DateTimeFormat(locale(), { weekday: 'short' }).format(day);
+  });
+  weekdays.forEach((dayName) => {
     const element = document.createElement('div');
     element.className = 'weekday';
     element.setAttribute('role', 'columnheader');
@@ -192,7 +317,7 @@ function renderCalendar() {
     cell.type = 'button';
     cell.className = `calendar-cell${day.getMonth() !== viewMonth.getMonth() ? ' outside' : ''}${sameDate(day, today) ? ' today' : ''}${sameDate(day, selected) ? ' selected' : ''}`;
     cell.setAttribute('role', 'gridcell');
-    cell.setAttribute('aria-label', `${formatLong(day)}${dayEntries.length ? `, ${dayEntries.length} bejegyzés` : ''}`);
+    cell.setAttribute('aria-label', `${formatLong(day)}${dayEntries.length ? `, ${dayEntries.length} ${t('bejegyzés')}` : ''}`);
     cell.setAttribute('aria-pressed', sameDate(day, selected));
     const number = document.createElement('span');
     number.className = 'day-number';
@@ -220,36 +345,65 @@ function renderCalendar() {
 
 function renderDay() {
   selectedDateTitle.textContent = formatLong(selected);
-  $('#selectedEyebrow').textContent = sameDate(selected, new Date()) ? 'MAI NAP' : 'KIVÁLASZTOTT NAP';
+  $('#selectedEyebrow').textContent = t(sameDate(selected, new Date()) ? 'MAI NAP' : 'KIVÁLASZTOTT NAP');
   const key = dateKey(selected);
   const list = entries.filter((entry) => entry.dateTime?.slice(0, 10) === key).sort((a, b) => a.dateTime.localeCompare(b.dateTime));
   const glucose = list.filter((entry) => entry.glucose !== '' && entry.glucose != null);
   const insulin = list.filter((entry) => entry.insulinUnits !== '' && entry.insulinUnits != null);
-  daySummary.innerHTML = `<span class="summary-chip"><i class="legend-dot"></i><strong>${glucose.length}</strong> mérés</span><span class="summary-chip"><i class="legend-dot insulin-dot"></i><strong>${insulin.length}</strong> inzulin</span>`;
+  daySummary.innerHTML = `<span class="summary-chip"><i class="legend-dot"></i><strong>${glucose.length}</strong> ${t('mérés')}</span><span class="summary-chip"><i class="legend-dot insulin-dot"></i><strong>${insulin.length}</strong> ${t('Inzulin').toLowerCase()}</span>`;
   entryList.innerHTML = '';
   if (!list.length) {
-    entryList.innerHTML = '<div class="empty-state"><span class="empty-icon">◷</span><strong>Még nincs bejegyzés</strong><p>A napi méréseidet és inzulinodat<br>itt találod majd.</p></div>';
+    entryList.innerHTML = `<div class="empty-state"><span class="empty-icon">◷</span><strong>${t('Még nincs bejegyzés')}</strong><p>${t('A napi méréseidet és inzulinodat')}<br>${t('itt találod majd.')}</p></div>`;
     return;
   }
   for (const entry of list) {
     const card = document.createElement('article');
     card.className = 'entry-card';
-    const time = new Intl.DateTimeFormat('hu-HU', { hour: '2-digit', minute: '2-digit' }).format(new Date(entry.dateTime));
+    const time = new Intl.DateTimeFormat(locale(), { hour: '2-digit', minute: '2-digit' }).format(new Date(entry.dateTime));
     const values = [];
     if (entry.glucose !== '' && entry.glucose != null) values.push(`<span class="value-pill"><i class="legend-dot"></i>${escapeHtml(entry.glucose)} ${escapeHtml(entry.unit || 'mmol/L')}</span>`);
     if (entry.insulinUnits !== '' && entry.insulinUnits != null) {
-      const period = entry.insulinType === 'night' ? 'Éjjeli' : entry.insulinType === 'day' ? 'Nappali' : '';
-      values.push(`<span class="value-pill insulin"><i class="legend-dot insulin-dot"></i>${period ? `${period} inzulin · ` : 'Inzulin · '}${escapeHtml(entry.insulinUnits)} E</span>`);
+      const period = entry.insulinType === 'night' ? t('Éjjeli') : entry.insulinType === 'day' ? t('Nappali') : '';
+      values.push(`<span class="value-pill insulin"><i class="legend-dot insulin-dot"></i>${period ? `${period} ${t('Inzulin').toLowerCase()} · ` : `${t('Inzulin')} · `}${escapeHtml(entry.insulinUnits)} E</span>`);
     }
-    card.innerHTML = `<button class="delete-entry" aria-label="Bejegyzés törlése">×</button><div class="entry-time">${time}</div><div class="entry-values">${values.join('')}</div>${entry.note ? `<p class="entry-note">${escapeHtml(entry.note)}</p>` : ''}`;
+    card.innerHTML = `<button class="delete-entry" aria-label="${t('Bejegyzés törlése')}">×</button><div class="entry-time">${time}</div><div class="entry-values">${values.join('')}</div>${entry.note ? `<p class="entry-note">${escapeHtml(entry.note)}</p>` : ''}`;
     card.querySelector('.delete-entry').addEventListener('click', async () => {
-      if (!confirm('Törlöd ezt a bejegyzést?')) return;
+      if (!confirm(t('Törlöd ezt a bejegyzést?'))) return;
       const { error } = await window.diabetesSupabase.from('diabetes_entries').delete().eq('id', entry.id);
       if (error) { alert(`Nem sikerült törölni: ${error.message}`); return; }
       entries = entries.filter((item) => item.id !== entry.id);
       render();
     });
     entryList.append(card);
+  }
+}
+
+function renderSummary() {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const currentWeekStart = mondayOf(today);
+  const previousWeekEnd = new Date(currentWeekStart);
+  previousWeekEnd.setDate(previousWeekEnd.getDate() - 1);
+  const previousWeekStart = new Date(previousWeekEnd);
+  previousWeekStart.setDate(previousWeekStart.getDate() - 6);
+  const sevenDaysStart = new Date(today);
+  sevenDaysStart.setDate(sevenDaysStart.getDate() - 6);
+  const previousMonthEnd = new Date(today.getFullYear(), today.getMonth(), 0);
+  previousMonthEnd.setHours(0, 0, 0, 0);
+  const previousMonthStart = new Date(previousMonthEnd.getFullYear(), previousMonthEnd.getMonth(), 1);
+
+  const periods = [
+    { start: previousWeekStart, end: previousWeekEnd, range: '#weeklyRange', average: '#weeklyAverage', count: '#weeklyCount' },
+    { start: sevenDaysStart, end: today, range: '#sevenDayRange', average: '#sevenDayAverage', count: '#sevenDayCount' },
+    { start: previousMonthStart, end: previousMonthEnd, range: '#monthlyRange', average: '#monthlyAverage', count: '#monthlyCount' }
+  ];
+  for (const period of periods) {
+    const readings = [];
+    for (let day = new Date(period.start); day <= period.end; day.setDate(day.getDate() + 1)) readings.push(...measurementsFor(day));
+    const dateFormat = new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short', year: 'numeric' });
+    $(period.range).textContent = `${dateFormat.format(period.start)} – ${dateFormat.format(period.end)}`;
+    $(period.average).innerHTML = readings.length ? averageLabel(readings) : `<span class="no-average">${t('Nincs adat')}</span>`;
+    $(period.count).textContent = `${readings.length.toLocaleString(locale())} ${t('mérésből')}`;
   }
 }
 
@@ -317,7 +471,7 @@ function averageLabel(measurements) {
     if (!groups.has(measurement.unit)) groups.set(measurement.unit, []);
     groups.get(measurement.unit).push(measurement.value);
   }
-  return [...groups].map(([unit, values]) => `${(values.reduce((sum, value) => sum + value, 0) / values.length).toLocaleString('hu-HU', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ${escapeHtml(unit)} (n=${values.length})`).join('<br>');
+  return [...groups].map(([unit, values]) => `${(values.reduce((sum, value) => sum + value, 0) / values.length).toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ${escapeHtml(unit)} (n=${values.length})`).join('<br>');
 }
 
 function mondayOf(date) {
@@ -346,15 +500,15 @@ function generateReport() {
     const actualStart = week.days[0].date;
     const actualEnd = week.days.at(-1).date;
     const all = week.days.flatMap((day) => day.measurements);
-    const weekRange = `${new Intl.DateTimeFormat('hu-HU', { month: 'short', day: 'numeric' }).format(actualStart)} – ${new Intl.DateTimeFormat('hu-HU', { month: 'short', day: 'numeric', year: 'numeric' }).format(actualEnd)}`;
+    const weekRange = `${new Intl.DateTimeFormat(locale(), { month: 'short', day: 'numeric' }).format(actualStart)} – ${new Intl.DateTimeFormat(locale(), { month: 'short', day: 'numeric', year: 'numeric' }).format(actualEnd)}`;
     const rows = week.days.map((day) => {
-      const dateLabel = new Intl.DateTimeFormat('hu-HU', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' }).format(day.date);
-      const reading = day.measurements.length ? day.measurements.map((measurement) => `${escapeHtml(measurement.time)} — ${measurement.value.toLocaleString('hu-HU')} ${escapeHtml(measurement.unit)}`).join('<br>') : 'Nincs mérés';
+      const dateLabel = new Intl.DateTimeFormat(locale(), { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' }).format(day.date);
+      const reading = day.measurements.length ? day.measurements.map((measurement) => `${escapeHtml(measurement.time)} — ${measurement.value.toLocaleString(locale())} ${escapeHtml(measurement.unit)}`).join('<br>') : t('Nincs mérés');
       return `<tr><td>${escapeHtml(dateLabel)}</td><td>${reading}</td><td>${averageLabel(day.measurements)}</td></tr>`;
     }).join('');
-    return `<section class="week"><h2>Hét: ${escapeHtml(weekRange)}</h2><p class="weekly-average">Heti átlag: <strong>${averageLabel(all)}</strong></p><table><thead><tr><th>Nap</th><th>Mért vércukor</th><th>Napi átlag</th></tr></thead><tbody>${rows}</tbody></table></section>`;
+    return `<section class="week"><h2>${escapeHtml(t('Hét:'))} ${escapeHtml(weekRange)}</h2><p class="weekly-average">${escapeHtml(t('Heti átlag:'))} <strong>${averageLabel(all)}</strong></p><table><thead><tr><th>${escapeHtml(t('Nap'))}</th><th>${escapeHtml(t('Mért vércukor'))}</th><th>${escapeHtml(t('Napi átlag'))}</th></tr></thead><tbody>${rows}</tbody></table></section>`;
   }).join('');
-  const rangeLabel = `${new Intl.DateTimeFormat('hu-HU', { year: 'numeric', month: 'long', day: 'numeric' }).format(start)} – ${new Intl.DateTimeFormat('hu-HU', { year: 'numeric', month: 'long', day: 'numeric' }).format(end)}`;
+  const rangeLabel = `${new Intl.DateTimeFormat(locale(), { year: 'numeric', month: 'long', day: 'numeric' }).format(start)} – ${new Intl.DateTimeFormat(locale(), { year: 'numeric', month: 'long', day: 'numeric' }).format(end)}`;
   const printWindow = window.open('', '_blank');
   if (!printWindow) { error.textContent = 'A böngésző letiltotta a jelentés ablakát. Engedélyezd az előugró ablakokat, majd próbáld újra.'; return; }
   printWindow.document.open();
@@ -369,7 +523,7 @@ authForm.addEventListener('submit', async (event) => {
   showAuthMessage('');
   const submit = $('#authSubmit');
   submit.disabled = true;
-  submit.textContent = signupMode ? 'Regisztráció…' : 'Belépés…';
+  submit.textContent = t(signupMode ? 'Regisztráció…' : 'Belépés…');
   const email = String(new FormData(authForm).get('email')).trim();
   const password = String(new FormData(authForm).get('password'));
   try {
@@ -377,14 +531,14 @@ authForm.addEventListener('submit', async (event) => {
       const { data, error } = await window.diabetesSupabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin } });
       if (error) throw error;
       if (data.session) await handleAuthSession(data.session);
-      else showAuthMessage('Elindítottuk a regisztrációt. Nyisd meg a megerősítő levelet, és kattints a benne lévő hivatkozásra.');
+      else showAuthMessage(t('Elindítottuk a regisztrációt. Nyisd meg a megerősítő levelet, és kattints a benne lévő hivatkozásra.'));
     } else {
       const { data, error } = await window.diabetesSupabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
       await handleAuthSession(data.session);
     }
   } catch (error) {
-    showAuthMessage(error.message || 'Nem sikerült csatlakozni. Próbáld újra.', true);
+    showAuthMessage(error.message || t('Nem sikerült csatlakozni. Próbáld újra.'), true);
   } finally {
     submit.disabled = false;
     submit.textContent = signupMode ? 'Regisztráció' : 'Belépés';
@@ -402,11 +556,15 @@ $('#todayButton').addEventListener('click', () => { selected = new Date(); selec
 
 $$('[data-view]').forEach((button) => button.addEventListener('click', () => {
   const isDay = button.dataset.view === 'day';
+  activeView = button.dataset.view;
   if (isDay) { selected = new Date(); selected.setHours(0, 0, 0, 0); viewMonth = new Date(selected.getFullYear(), selected.getMonth(), 1); render(); }
-  if (innerWidth <= 760) $('.day-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  else render();
+  if (innerWidth <= 760 && isDay) $('.day-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  else if (innerWidth <= 760) window.scrollTo({ top: 0, behavior: 'smooth' });
   $$('[data-view]').forEach((item) => item.classList.toggle('active', item.dataset.view === button.dataset.view));
-  $('#headingTitle').textContent = isDay ? 'Mai nap' : 'Naptár';
 }));
+
+$('#languageSelect').addEventListener('change', (event) => applyLanguage(event.currentTarget.value));
 
 ['addEntryButton', 'dayAddButton', 'dayAddText', 'mobileAddButton'].forEach((id) => $('#' + id).addEventListener('click', openEntry));
 $('#entryForm').elements.timePreset.addEventListener('change', (event) => applyEntryTimePreset(event.currentTarget.value));
@@ -473,7 +631,7 @@ if (!config?.url || !config?.publishableKey || !clientLibrary?.createClient) {
   window.diabetesSupabase = clientLibrary.createClient(config.url, config.publishableKey);
   window.diabetesSupabase.auth.onAuthStateChange((_event, session) => { queueMicrotask(() => handleAuthSession(session)); });
   window.diabetesSupabase.auth.getSession().then(({ data, error }) => {
-    if (error) showAuthMessage(`Nem sikerült ellenőrizni a bejelentkezést: ${error.message}`, true);
+    if (error) showAuthMessage(`${t('Nem sikerült ellenőrizni a bejelentkezést:')} ${error.message}`, true);
     else handleAuthSession(data.session);
   });
 }
@@ -481,3 +639,5 @@ if (!config?.url || !config?.publishableKey || !clientLibrary?.createClient) {
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 }
+
+applyLanguage(language);
