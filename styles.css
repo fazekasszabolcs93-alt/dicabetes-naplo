@@ -14,6 +14,22 @@
 .auth-brand{padding:0;margin:0 0 34px;font-size:18px}.auth-card>.eyebrow{margin-bottom:7px}.auth-card h1{margin:0;color:#25362e;font:700 27px Manrope,sans-serif;letter-spacing:-.7px}.auth-description{font-size:13px;line-height:1.6;color:#77857c;margin:8px 0 22px}.auth-form{display:grid;gap:14px}.auth-form .primary-button{width:100%;margin-top:2px}.auth-toggle{justify-self:center;padding:3px 6px}.auth-footnote{border-top:1px solid #edf0ed;margin:22px 0 0;padding-top:15px;color:#8a968e;font-size:10px;line-height:1.6}.auth-status{display:flex;align-items:center;gap:12px;color:#77837c;font-size:11px}.auth-status .text-button{padding:5px 0}
 @media(max-width:760px){.auth-card{padding:25px 20px}.auth-brand{margin-bottom:28px}.auth-status{gap:6px;font-size:9px}.auth-status #authEmail{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.topbar{gap:7px}.topbar-date{margin-left:auto}}
 
+.content-grid[hidden],.summary-view[hidden]{display:none!important}
+.language-picker{margin-left:auto;display:flex;align-items:center}
+.language-picker select{border:1px solid #e1e8e2;border-radius:8px;background:#fff;color:#506257;padding:7px 9px;font-size:12px;cursor:pointer}
+.summary-view{padding:4px 0 20px}
+.summary-intro h2{margin:0;color:#25362e;font:700 22px Manrope,sans-serif;letter-spacing:-.6px}
+.summary-intro>p{margin:7px 0 20px;color:#829087;font-size:13px;line-height:1.55}
+.summary-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.summary-card{min-height:190px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 18px #25493605}
+.summary-card .eyebrow{min-height:30px;font-size:9px;line-height:1.5}
+.summary-card h3{margin:4px 0 17px;color:#66746b;font:600 13px 'DM Sans',sans-serif}
+.summary-average{min-height:28px;color:var(--green-dark);font:700 19px Manrope,sans-serif;line-height:1.65}
+.summary-average .no-average{color:#a1aba4;font:500 14px 'DM Sans',sans-serif}
+.summary-count{margin:10px 0 0;padding-top:10px;border-top:1px solid #edf0ed;color:#849087;font-size:11px}
+@media(max-width:1000px){.summary-cards{grid-template-columns:1fr;gap:11px}.summary-card{min-height:0;padding:16px}.summary-card .eyebrow{min-height:0}.summary-card h3{margin:6px 0 9px}}
+@media(max-width:760px){.language-picker{margin-left:0}.language-picker select{max-width:74px;padding:7px 4px;font-size:10px}.topbar-date{display:none}.auth-status{margin-left:auto}.summary-view{padding:2px 0 20px}.summary-intro h2{font-size:20px}.summary-intro>p{font-size:12px;margin-bottom:14px}.summary-card{border-radius:13px;padding:15px}.summary-average{font-size:18px}}
+
 /* Give the installed iPhone web app roomier controls without changing Safari's website layout. */
 @media(max-width:760px){
   html.standalone-app{-webkit-text-size-adjust:100%;text-size-adjust:100%}
