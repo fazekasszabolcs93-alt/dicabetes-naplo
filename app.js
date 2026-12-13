@@ -259,12 +259,30 @@ function openEntry() {
   $('#entryError').textContent = '';
   const date = new Date(selected);
   const now = new Date();
-  date.setHours(now.getHours(), Math.ceil(now.getMinutes() / 5) * 5, 0, 0);
+  date.setHours(now.getHours(), now.getMinutes(), 0, 0);
   const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
   form.elements.dateTime.value = local;
+  form.elements.timePreset.value = 'current';
   form.elements.unit.value = 'mmol/L';
   form.elements.insulinType.value = 'day';
   entryDialog.showModal();
+}
+
+const entryTimePresets = {
+  breakfast: '06:00',
+  lunch: '12:00',
+  dinner: '18:00',
+  night: '21:00'
+};
+
+function applyEntryTimePreset(preset) {
+  const dateTime = $('#entryForm').elements.dateTime;
+  const datePart = dateTime.value?.split('T')[0] || dateKey(selected);
+  const now = new Date();
+  const time = preset === 'current'
+    ? `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`
+    : entryTimePresets[preset];
+  if (time) dateTime.value = `${datePart}T${time}`;
 }
 
 function openProfile() {
@@ -391,6 +409,7 @@ $$('[data-view]').forEach((button) => button.addEventListener('click', () => {
 }));
 
 ['addEntryButton', 'dayAddButton', 'dayAddText', 'mobileAddButton'].forEach((id) => $('#' + id).addEventListener('click', openEntry));
+$('#entryForm').elements.timePreset.addEventListener('change', (event) => applyEntryTimePreset(event.currentTarget.value));
 ['profileButton', 'mobileProfileButton'].forEach((id) => $('#' + id).addEventListener('click', openProfile));
 $('#reportButton').addEventListener('click', openReport);
 $('#generateReportButton').addEventListener('click', generateReport);
