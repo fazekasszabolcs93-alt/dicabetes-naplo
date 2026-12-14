@@ -738,7 +738,14 @@ if (!config?.url || !config?.publishableKey || !clientLibrary?.createClient) {
 }
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  window.addEventListener('load', async () => {
+    try {
+      const registration = await navigator.serviceWorker.register('./sw.js?v=11', { updateViaCache: 'none' });
+      await registration.update();
+    } catch {
+      // The app remains usable when service worker updates are unavailable.
+    }
+  });
 }
 
 applyLanguage(language);
