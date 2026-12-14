@@ -26,6 +26,7 @@
       <form id="authForm" class="auth-form">
         <label class="field">E-mail cím<input name="email" type="email" autocomplete="email" required placeholder="nev@email.com"></label>
         <label class="field">Jelszó<input name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Legalább 8 karakter"></label>
+        <button type="button" class="text-button password-reset-link" id="forgotPasswordButton">Elfelejtetted a jelszavad?</button>
         <p class="form-error" id="authError" role="alert"></p>
         <p class="form-hint" id="authHint" role="status"></p>
         <button type="submit" class="primary-button" id="authSubmit">Belépés</button>
@@ -34,6 +35,27 @@
       <p class="auth-footnote">Egészségügyi adatokat csak saját fiókodba írj. A napló nem helyettesíti az orvosi tanácsot.</p>
     </div>
   </section>
+
+  <dialog id="passwordResetRequestDialog" class="dialog">
+    <form id="passwordResetRequestForm" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">JELSZÓ-HELYREÁLLÍTÁS</p><h2>E-mail küldése</h2></div><button type="button" class="icon-button close-dialog" aria-label="Bezárás">×</button></div>
+      <p class="dialog-intro">Add meg a fiókodhoz tartozó e-mail-címet. Küldünk egy hivatkozást a jelszó visszaállításához.</p>
+      <label class="field">E-mail cím<input name="email" type="email" autocomplete="email" required placeholder="nev@email.com"></label>
+      <p class="form-error" id="passwordResetRequestError" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="secondary-button close-dialog">Mégse</button><button type="submit" class="primary-button" id="passwordResetRequestSubmit">Helyreállító e-mail küldése</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="passwordUpdateDialog" class="dialog">
+    <form id="passwordUpdateForm" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">JELSZÓ-HELYREÁLLÍTÁS</p><h2>Új jelszó beállítása</h2></div><button type="button" class="icon-button close-dialog" aria-label="Bezárás">×</button></div>
+      <p class="dialog-intro">Válassz legalább 8 karakterből álló új jelszót.</p>
+      <label class="field">Új jelszó<input name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="Legalább 8 karakter"></label>
+      <label class="field">Új jelszó még egyszer<input name="passwordConfirm" type="password" autocomplete="new-password" minlength="8" required placeholder="Írd be újra a jelszót"></label>
+      <p class="form-error" id="passwordUpdateError" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="secondary-button close-dialog">Mégse</button><button type="submit" class="primary-button" id="passwordUpdateSubmit">Jelszó mentése</button></div>
+    </form>
+  </dialog>
 
   <div class="app-shell" id="appShell" hidden>
     <aside class="sidebar" aria-label="Fő navigáció">
