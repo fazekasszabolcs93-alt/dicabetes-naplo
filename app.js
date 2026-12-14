@@ -66,6 +66,14 @@ const translations = {
     'Válassz legalább 8 karakterből álló új jelszót.': 'Zvoľte si nové heslo s aspoň 8 znakmi.', 'Új jelszó': 'Nové heslo',
     'Új jelszó még egyszer': 'Nové heslo ešte raz', 'Írd be újra a jelszót': 'Zadajte heslo znova', 'Jelszó mentése': 'Uložiť heslo',
     'Ha a címhez tartozik fiók, elküldtük a helyreállító levelet. Nézd meg az e-mailjeidet.': 'Ak je k tejto adrese účet, poslali sme e-mail na obnovenie hesla. Skontrolujte si poštu.',
+    'A kérés elkészült. Ha az e-mail-címhez tartozik fiók, hamarosan megérkezik a levél. Nézd meg a spam mappát is.': 'Požiadavka je spracovaná. Ak je k tejto adrese účet, e-mail čoskoro príde. Skontrolujte aj priečinok so spamom.',
+    'A Supabase jelenlegi levelezője elérte az óránkénti korlátot. Várj egy órát, vagy állítsunk be saját SMTP-levelezőt.': 'Aktuálna pošta Supabase dosiahla hodinový limit. Počkajte hodinu alebo nastavte vlastný SMTP server.',
+    'A Supabase alapértelmezett levelezője csak a projekt csapattagjainak címére küld. Saját SMTP-levelezőt kell beállítani.': 'Predvolená pošta Supabase posiela iba na adresy členov tímu projektu. Nastavte vlastný SMTP server.',
+    'A helyreállító hivatkozás lejárt vagy már felhasználták. Kérj egy új jelszó-visszaállító e-mailt.': 'Odkaz na obnovenie hesla vypršal alebo už bol použitý. Vyžiadajte si nový e-mail.',
+    'Nem sikerült ellenőrizni a helyreállító hivatkozást. Kérj egy új jelszó-visszaállító e-mailt.': 'Odkaz na obnovenie hesla sa nepodarilo overiť. Vyžiadajte si nový e-mail.',
+    'Sikerült megváltoztatni a jelszót, megnyitottuk a profilodat.': 'Heslo sa zmenilo a otvorili sme váš profil.',
+    'Az adatok segítenek személyessé tenni a naplódat, és a saját fiókodba kerülnek.': 'Tieto údaje prispôsobia denník a ukladajú sa do vášho účtu.',
+    'A jelszó megváltozott, de a munkamenet lejárt. Jelentkezz be az új jelszóval.': 'Heslo sa zmenilo, ale relácia vypršala. Prihláste sa s novým heslom.',
     'A két jelszó nem egyezik.': 'Heslá sa nezhodujú.', 'Sikerült megváltoztatni a jelszót. Most már bejelentkezhetsz az új jelszóval.': 'Heslo sa zmenilo. Teraz sa môžete prihlásiť s novým heslom.',
     'Nem sikerült elküldeni a helyreállító e-mailt:': 'E-mail na obnovenie sa nepodarilo odoslať:', 'Nem sikerült megváltoztatni a jelszót:': 'Heslo sa nepodarilo zmeniť:'
   },
@@ -111,13 +119,27 @@ const translations = {
     'Válassz legalább 8 karakterből álló új jelszót.': 'Choose a new password with at least 8 characters.', 'Új jelszó': 'New password',
     'Új jelszó még egyszer': 'New password again', 'Írd be újra a jelszót': 'Re-enter your password', 'Jelszó mentése': 'Save password',
     'Ha a címhez tartozik fiók, elküldtük a helyreállító levelet. Nézd meg az e-mailjeidet.': 'If an account exists for this address, we sent a recovery email. Check your inbox.',
+    'A kérés elkészült. Ha az e-mail-címhez tartozik fiók, hamarosan megérkezik a levél. Nézd meg a spam mappát is.': 'Request processed. If an account exists for this address, the email should arrive shortly. Also check your spam folder.',
+    'A Supabase jelenlegi levelezője elérte az óránkénti korlátot. Várj egy órát, vagy állítsunk be saját SMTP-levelezőt.': 'Supabase email has reached its hourly limit. Wait an hour or configure a custom SMTP provider.',
+    'A Supabase alapértelmezett levelezője csak a projekt csapattagjainak címére küld. Saját SMTP-levelezőt kell beállítani.': 'Supabase default email only sends to project team addresses. Configure a custom SMTP provider.',
+    'A helyreállító hivatkozás lejárt vagy már felhasználták. Kérj egy új jelszó-visszaállító e-mailt.': 'This recovery link has expired or was already used. Request a new password reset email.',
+    'Nem sikerült ellenőrizni a helyreállító hivatkozást. Kérj egy új jelszó-visszaállító e-mailt.': 'Could not verify this recovery link. Request a new password reset email.',
+    'Sikerült megváltoztatni a jelszót, megnyitottuk a profilodat.': 'Your password has been changed and your profile is open.',
+    'Az adatok segítenek személyessé tenni a naplódat, és a saját fiókodba kerülnek.': 'These details personalize your journal and are saved to your account.',
+    'A jelszó megváltozott, de a munkamenet lejárt. Jelentkezz be az új jelszóval.': 'Your password changed, but the session expired. Sign in with your new password.',
     'A két jelszó nem egyezik.': 'The passwords do not match.', 'Sikerült megváltoztatni a jelszót. Most már bejelentkezhetsz az új jelszóval.': 'Your password has been changed. You can now sign in with the new password.',
     'Nem sikerült elküldeni a helyreállító e-mailt:': 'Could not send the recovery email:', 'Nem sikerült megváltoztatni a jelszót:': 'Could not change the password:'
   }
 };
 let language = localStorage.getItem('diabetes-journal-language') || 'hu';
 let activeView = 'calendar';
-let recoveryPending = new URLSearchParams(location.hash.replace(/^#/, '')).get('type') === 'recovery';
+const recoveryQuery = new URLSearchParams(location.search);
+const recoveryHash = new URLSearchParams(location.hash.replace(/^#/, ''));
+const resetRequestTime = Number(localStorage.getItem('diabetes-password-reset-requested-at') || 0);
+const recentResetRequest = resetRequestTime > 0 && Date.now() - resetRequestTime < 15 * 60 * 1000;
+const hasRecoveryMarker = recoveryQuery.get('flow') === 'reset-password' || recoveryQuery.get('type') === 'recovery' || recoveryHash.get('type') === 'recovery' || (recoveryQuery.has('code') && recentResetRequest);
+const hasAuthRedirectError = Boolean(recoveryQuery.get('error') || recoveryQuery.get('error_code') || recoveryHash.get('error') || recoveryHash.get('error_code'));
+let recoveryPending = hasRecoveryMarker;
 const originalTextNodes = new WeakMap();
 const originalAttributes = new WeakMap();
 
@@ -296,13 +318,35 @@ async function handleAuthSession(session) {
 
 function showPasswordUpdate() {
   recoveryPending = true;
+  localStorage.removeItem('diabetes-password-reset-requested-at');
   authGate.hidden = false;
   appShell.hidden = true;
   mobileNav.hidden = true;
   passwordResetRequestDialog.close();
-  $('#passwordUpdateForm').reset();
-  $('#passwordUpdateError').textContent = '';
+  if (!passwordUpdateDialog.open) {
+    $('#passwordUpdateForm').reset();
+    $('#passwordUpdateError').textContent = '';
+  }
+  if (hasRecoveryMarker || recoveryHash.get('type') === 'recovery') {
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
   if (!passwordUpdateDialog.open) passwordUpdateDialog.showModal();
+}
+
+function showRecoveryLinkError() {
+  recoveryPending = false;
+  localStorage.removeItem('diabetes-password-reset-requested-at');
+  passwordUpdateDialog.close();
+  authGate.hidden = false;
+  const params = new URLSearchParams(`${location.search.slice(1)}&${location.hash.replace(/^#/, '')}`);
+  const code = params.get('error_code') || params.get('error');
+  const description = params.get('error_description') || '';
+  if (code || description) {
+    showAuthMessage(t('A helyreállító hivatkozás lejárt vagy már felhasználták. Kérj egy új jelszó-visszaállító e-mailt.'), true);
+  } else {
+    showAuthMessage(t('Nem sikerült ellenőrizni a helyreállító hivatkozást. Kérj egy új jelszó-visszaállító e-mailt.'), true);
+  }
+  window.history.replaceState({}, document.title, window.location.pathname);
 }
 
 function render() {
@@ -565,15 +609,23 @@ $('#passwordResetRequestForm').addEventListener('submit', async (event) => {
   const email = String(new FormData(form).get('email')).trim();
   errorLabel.textContent = '';
   submit.disabled = true;
+  localStorage.setItem('diabetes-password-reset-requested-at', String(Date.now()));
   try {
     const { error } = await window.diabetesSupabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}${window.location.pathname}`
     });
     if (error) throw error;
     passwordResetRequestDialog.close();
-    showAuthMessage(t('Ha a címhez tartozik fiók, elküldtük a helyreállító levelet. Nézd meg az e-mailjeidet.'));
+    showAuthMessage(t('A kérés elkészült. Ha az e-mail-címhez tartozik fiók, hamarosan megérkezik a levél. Nézd meg a spam mappát is.'));
   } catch (error) {
-    errorLabel.textContent = `${t('Nem sikerült elküldeni a helyreállító e-mailt:')} ${error.message || t('Ismeretlen hiba')}`;
+    localStorage.removeItem('diabetes-password-reset-requested-at');
+    if (error.code === 'over_email_send_rate_limit') {
+      errorLabel.textContent = t('A Supabase jelenlegi levelezője elérte az óránkénti korlátot. Várj egy órát, vagy állítsunk be saját SMTP-levelezőt.');
+    } else if (error.code === 'email_address_not_authorized') {
+      errorLabel.textContent = t('A Supabase alapértelmezett levelezője csak a projekt csapattagjainak címére küld. Saját SMTP-levelezőt kell beállítani.');
+    } else {
+      errorLabel.textContent = `${t('Nem sikerült elküldeni a helyreállító e-mailt:')} ${error.message || t('Ismeretlen hiba')}`;
+    }
   } finally {
     submit.disabled = false;
   }
@@ -597,15 +649,22 @@ $('#passwordUpdateForm').addEventListener('submit', async (event) => {
     const { error } = await window.diabetesSupabase.auth.updateUser({ password });
     if (error) throw error;
     form.reset();
+    localStorage.removeItem('diabetes-password-reset-requested-at');
     window.history.replaceState({}, document.title, window.location.pathname);
     recoveryPending = false;
     passwordUpdateDialog.close();
-    await window.diabetesSupabase.auth.signOut();
-    authGate.hidden = false;
-    appShell.hidden = true;
-    mobileNav.hidden = true;
-    setSignupMode(false);
-    showAuthMessage(t('Sikerült megváltoztatni a jelszót. Most már bejelentkezhetsz az új jelszóval.'));
+    const { data: sessionData, error: sessionError } = await window.diabetesSupabase.auth.getSession();
+    if (sessionError) throw sessionError;
+    if (!sessionData.session?.user) throw new Error(t('A jelszó megváltozott, de a munkamenet lejárt. Jelentkezz be az új jelszóval.'));
+    await handleAuthSession(sessionData.session);
+    if (currentUser?.id === sessionData.session.user.id) {
+      const profileIntro = $('#profileDialog .dialog-intro');
+      openProfile();
+      profileIntro.textContent = t('Sikerült megváltoztatni a jelszót, megnyitottuk a profilodat.');
+      profileDialog.addEventListener('close', () => {
+        profileIntro.textContent = t('Az adatok segítenek személyessé tenni a naplódat, és a saját fiókodba kerülnek.');
+      }, { once: true });
+    }
   } catch (error) {
     errorLabel.textContent = `${t('Nem sikerült megváltoztatni a jelszót:')} ${error.message || t('Ismeretlen hiba')}`;
   } finally {
@@ -732,15 +791,19 @@ if (!config?.url || !config?.publishableKey || !clientLibrary?.createClient) {
     queueMicrotask(() => handleAuthSession(session));
   });
   window.diabetesSupabase.auth.getSession().then(({ data, error }) => {
-    if (error) showAuthMessage(`${t('Nem sikerült ellenőrizni a bejelentkezést:')} ${error.message}`, true);
-    else if (!recoveryPending) handleAuthSession(data.session);
+    if (error && (recoveryPending || hasAuthRedirectError)) showRecoveryLinkError();
+    else if (error) showAuthMessage(`${t('Nem sikerült ellenőrizni a bejelentkezést:')} ${error.message}`, true);
+    else if (hasAuthRedirectError) showRecoveryLinkError();
+    else if (recoveryPending && data.session) showPasswordUpdate();
+    else if (recoveryPending) showRecoveryLinkError();
+    else handleAuthSession(data.session);
   });
 }
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', async () => {
     try {
-      const registration = await navigator.serviceWorker.register('./sw.js?v=11', { updateViaCache: 'none' });
+      const registration = await navigator.serviceWorker.register('./sw.js?v=12', { updateViaCache: 'none' });
       await registration.update();
     } catch {
       // The app remains usable when service worker updates are unavailable.
