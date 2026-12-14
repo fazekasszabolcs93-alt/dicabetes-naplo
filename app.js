@@ -12,6 +12,8 @@ const authHint = $('#authHint');
 const entryDialog = $('#entryDialog');
 const profileDialog = $('#profileDialog');
 const reportDialog = $('#reportDialog');
+const passwordResetRequestDialog = $('#passwordResetRequestDialog');
+const passwordUpdateDialog = $('#passwordUpdateDialog');
 const monthTitle = $('#monthTitle');
 const calendarGrid = $('#calendarGrid');
 const selectedDateTitle = $('#selectedDateTitle');
@@ -57,7 +59,15 @@ const translations = {
     'Nincs adat': 'Bez údajov', 'mérésből': 'meraní', 'Nincs mérés': 'Bez merania', 'Betöltöm a saját naplódat…': 'Načítavam váš denník…',
     'Nem sikerült betölteni a naplót. Ellenőrizd a Supabase Data API és az adatbázis-hozzáférés beállításait.': 'Denník sa nepodarilo načítať. Skontrolujte Data API a prístup k databáze v Supabase.', 'Ismeretlen hiba': 'Neznáma chyba',
     'Elindítottuk a regisztrációt. Nyisd meg a megerősítő levelet, és kattints a benne lévő hivatkozásra.': 'Registrácia sa začala. Otvorte potvrdzovací e-mail a kliknite na odkaz.', 'Nem sikerült csatlakozni. Próbáld újra.': 'Pripojenie sa nepodarilo. Skúste znova.', 'Nem sikerült ellenőrizni a bejelentkezést:': 'Prihlásenie sa nepodarilo overiť:', 'Regisztráció…': 'Registrácia…', 'Belépés…': 'Prihlasovanie…',
-    'Profil beállítása': 'Nastavenie profilu', 'Év': 'rok', 'cm': 'cm', 'kg': 'kg'
+    'Profil beállítása': 'Nastavenie profilu', 'Év': 'rok', 'cm': 'cm', 'kg': 'kg',
+    'Elfelejtetted a jelszavad?': 'Zabudli ste heslo?', 'JELSZÓ-HELYREÁLLÍTÁS': 'OBNOVA HESLA', 'E-mail küldése': 'Odoslať e-mail',
+    'Add meg a fiókodhoz tartozó e-mail-címet. Küldünk egy hivatkozást a jelszó visszaállításához.': 'Zadajte e-mailovú adresu k účtu. Pošleme vám odkaz na obnovenie hesla.',
+    'Helyreállító e-mail küldése': 'Odoslať e-mail na obnovenie', 'Új jelszó beállítása': 'Nastaviť nové heslo',
+    'Válassz legalább 8 karakterből álló új jelszót.': 'Zvoľte si nové heslo s aspoň 8 znakmi.', 'Új jelszó': 'Nové heslo',
+    'Új jelszó még egyszer': 'Nové heslo ešte raz', 'Írd be újra a jelszót': 'Zadajte heslo znova', 'Jelszó mentése': 'Uložiť heslo',
+    'Ha a címhez tartozik fiók, elküldtük a helyreállító levelet. Nézd meg az e-mailjeidet.': 'Ak je k tejto adrese účet, poslali sme e-mail na obnovenie hesla. Skontrolujte si poštu.',
+    'A két jelszó nem egyezik.': 'Heslá sa nezhodujú.', 'Sikerült megváltoztatni a jelszót. Most már bejelentkezhetsz az új jelszóval.': 'Heslo sa zmenilo. Teraz sa môžete prihlásiť s novým heslom.',
+    'Nem sikerült elküldeni a helyreállító e-mailt:': 'E-mail na obnovenie sa nepodarilo odoslať:', 'Nem sikerült megváltoztatni a jelszót:': 'Heslo sa nepodarilo zmeniť:'
   },
   en: {
     'Diabétesz napló': 'Diabetes Journal', 'PRIVÁT EGÉSZSÉGNAPLÓ': 'PRIVATE HEALTH JOURNAL',
@@ -94,11 +104,20 @@ const translations = {
     'Ellenőrizd a kezdő és záró dátumot.': 'Check the start and end dates.', 'A böngésző letiltotta a jelentés ablakát. Engedélyezd az előugró ablakokat, majd próbáld újra.': 'The browser blocked the report window. Allow pop-ups and try again.',
     'Nincs adat': 'No data', 'mérésből': 'readings', 'Nincs mérés': 'No readings', 'Év': 'years', 'cm': 'cm', 'kg': 'kg',
     'Betöltöm a saját naplódat…': 'Loading your journal…', 'Nem sikerült betölteni a naplót. Ellenőrizd a Supabase Data API és az adatbázis-hozzáférés beállításait.': 'Could not load the journal. Check the Supabase Data API and database access settings.', 'Ismeretlen hiba': 'Unknown error',
-    'Elindítottuk a regisztrációt. Nyisd meg a megerősítő levelet, és kattints a benne lévő hivatkozásra.': 'Registration started. Open the confirmation email and follow its link.', 'Nem sikerült csatlakozni. Próbáld újra.': 'Could not connect. Please try again.', 'Nem sikerült ellenőrizni a bejelentkezést:': 'Could not verify sign-in:', 'Regisztráció…': 'Signing up…', 'Belépés…': 'Signing in…'
+    'Elindítottuk a regisztrációt. Nyisd meg a megerősítő levelet, és kattints a benne lévő hivatkozásra.': 'Registration started. Open the confirmation email and follow its link.', 'Nem sikerült csatlakozni. Próbáld újra.': 'Could not connect. Please try again.', 'Nem sikerült ellenőrizni a bejelentkezést:': 'Could not verify sign-in:', 'Regisztráció…': 'Signing up…', 'Belépés…': 'Signing in…',
+    'Elfelejtetted a jelszavad?': 'Forgot your password?', 'JELSZÓ-HELYREÁLLÍTÁS': 'PASSWORD RECOVERY', 'E-mail küldése': 'Send email',
+    'Add meg a fiókodhoz tartozó e-mail-címet. Küldünk egy hivatkozást a jelszó visszaállításához.': 'Enter the email address for your account. We will send you a link to reset your password.',
+    'Helyreállító e-mail küldése': 'Send recovery email', 'Új jelszó beállítása': 'Set a new password',
+    'Válassz legalább 8 karakterből álló új jelszót.': 'Choose a new password with at least 8 characters.', 'Új jelszó': 'New password',
+    'Új jelszó még egyszer': 'New password again', 'Írd be újra a jelszót': 'Re-enter your password', 'Jelszó mentése': 'Save password',
+    'Ha a címhez tartozik fiók, elküldtük a helyreállító levelet. Nézd meg az e-mailjeidet.': 'If an account exists for this address, we sent a recovery email. Check your inbox.',
+    'A két jelszó nem egyezik.': 'The passwords do not match.', 'Sikerült megváltoztatni a jelszót. Most már bejelentkezhetsz az új jelszóval.': 'Your password has been changed. You can now sign in with the new password.',
+    'Nem sikerült elküldeni a helyreállító e-mailt:': 'Could not send the recovery email:', 'Nem sikerült megváltoztatni a jelszót:': 'Could not change the password:'
   }
 };
 let language = localStorage.getItem('diabetes-journal-language') || 'hu';
 let activeView = 'calendar';
+let recoveryPending = new URLSearchParams(location.hash.replace(/^#/, '')).get('type') === 'recovery';
 const originalTextNodes = new WeakMap();
 const originalAttributes = new WeakMap();
 
@@ -192,6 +211,7 @@ function setSignupMode(enabled) {
   $('#authTitle').textContent = t(enabled ? 'Fiók létrehozása' : 'Jelentkezz be');
   $('#authSubmit').textContent = t(enabled ? 'Regisztráció' : 'Belépés');
   $('#authModeToggle').textContent = t(enabled ? 'Van már fiókod? Belépés' : 'Nincs még fiókod? Regisztráció');
+  $('#forgotPasswordButton').hidden = enabled;
   authForm.elements.password.autocomplete = enabled ? 'new-password' : 'current-password';
   showAuthMessage('');
 }
@@ -257,6 +277,7 @@ function showSignedOut() {
 }
 
 async function handleAuthSession(session) {
+  if (recoveryPending) return;
   if (!session?.user) {
     showSignedOut();
     return;
@@ -271,6 +292,17 @@ async function handleAuthSession(session) {
     activeUserId = null;
     showAuthMessage(`${t('Nem sikerült betölteni a naplót. Ellenőrizd a Supabase Data API és az adatbázis-hozzáférés beállításait.')} (${error.message || t('Ismeretlen hiba')})`, true);
   }
+}
+
+function showPasswordUpdate() {
+  recoveryPending = true;
+  authGate.hidden = false;
+  appShell.hidden = true;
+  mobileNav.hidden = true;
+  passwordResetRequestDialog.close();
+  $('#passwordUpdateForm').reset();
+  $('#passwordUpdateError').textContent = '';
+  if (!passwordUpdateDialog.open) passwordUpdateDialog.showModal();
 }
 
 function render() {
@@ -518,6 +550,69 @@ function generateReport() {
 }
 
 $('#authModeToggle').addEventListener('click', () => setSignupMode(!signupMode));
+$('#forgotPasswordButton').addEventListener('click', () => {
+  $('#passwordResetRequestForm').reset();
+  $('#passwordResetRequestForm').elements.email.value = authForm.elements.email.value.trim();
+  $('#passwordResetRequestError').textContent = '';
+  passwordResetRequestDialog.showModal();
+});
+
+$('#passwordResetRequestForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const submit = $('#passwordResetRequestSubmit');
+  const errorLabel = $('#passwordResetRequestError');
+  const email = String(new FormData(form).get('email')).trim();
+  errorLabel.textContent = '';
+  submit.disabled = true;
+  try {
+    const { error } = await window.diabetesSupabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}${window.location.pathname}`
+    });
+    if (error) throw error;
+    passwordResetRequestDialog.close();
+    showAuthMessage(t('Ha a címhez tartozik fiók, elküldtük a helyreállító levelet. Nézd meg az e-mailjeidet.'));
+  } catch (error) {
+    errorLabel.textContent = `${t('Nem sikerült elküldeni a helyreállító e-mailt:')} ${error.message || t('Ismeretlen hiba')}`;
+  } finally {
+    submit.disabled = false;
+  }
+});
+
+$('#passwordUpdateForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const data = new FormData(form);
+  const password = String(data.get('password'));
+  const passwordConfirm = String(data.get('passwordConfirm'));
+  const errorLabel = $('#passwordUpdateError');
+  const submit = $('#passwordUpdateSubmit');
+  errorLabel.textContent = '';
+  if (password !== passwordConfirm) {
+    errorLabel.textContent = t('A két jelszó nem egyezik.');
+    return;
+  }
+  submit.disabled = true;
+  try {
+    const { error } = await window.diabetesSupabase.auth.updateUser({ password });
+    if (error) throw error;
+    form.reset();
+    window.history.replaceState({}, document.title, window.location.pathname);
+    recoveryPending = false;
+    passwordUpdateDialog.close();
+    await window.diabetesSupabase.auth.signOut();
+    authGate.hidden = false;
+    appShell.hidden = true;
+    mobileNav.hidden = true;
+    setSignupMode(false);
+    showAuthMessage(t('Sikerült megváltoztatni a jelszót. Most már bejelentkezhetsz az új jelszóval.'));
+  } catch (error) {
+    errorLabel.textContent = `${t('Nem sikerült megváltoztatni a jelszót:')} ${error.message || t('Ismeretlen hiba')}`;
+  } finally {
+    submit.disabled = false;
+  }
+});
+
 authForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   showAuthMessage('');
@@ -629,10 +724,16 @@ if (!config?.url || !config?.publishableKey || !clientLibrary?.createClient) {
   showAuthMessage('Hiányzik a Supabase webes beállítása. Ellenőrizd a supabase-config.js fájlt és az internetkapcsolatot.', true);
 } else {
   window.diabetesSupabase = clientLibrary.createClient(config.url, config.publishableKey);
-  window.diabetesSupabase.auth.onAuthStateChange((_event, session) => { queueMicrotask(() => handleAuthSession(session)); });
+  window.diabetesSupabase.auth.onAuthStateChange((event, session) => {
+    if (event === 'PASSWORD_RECOVERY') {
+      showPasswordUpdate();
+      return;
+    }
+    queueMicrotask(() => handleAuthSession(session));
+  });
   window.diabetesSupabase.auth.getSession().then(({ data, error }) => {
     if (error) showAuthMessage(`${t('Nem sikerült ellenőrizni a bejelentkezést:')} ${error.message}`, true);
-    else handleAuthSession(data.session);
+    else if (!recoveryPending) handleAuthSession(data.session);
   });
 }
 
