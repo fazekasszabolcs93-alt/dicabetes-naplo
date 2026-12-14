@@ -1,4 +1,4 @@
-const CACHE = 'diabetes-naplo-shell-v11';
+const CACHE = 'diabetes-naplo-shell-v12';
 const FILES = [
   './',
   './index.html',
